@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import API from '../api/axios';
+import API from "../api/axios";
 
 export default function Register() {
   const [formData, setFormData] = useState({

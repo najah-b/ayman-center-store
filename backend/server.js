@@ -4,6 +4,12 @@ const cors = require('cors');
 const path = require('path'); // <--- إضافية لتحديد المسارات
 const connectDB = require('./config/db');
 
+const cors = require('cors');
+app.use(cors({
+  origin: '*', // أو يمكنك وضع رابط الفرونت إند الخاص بك لاحقاً للأمان
+  credentials: true
+}));
+
 // استدعاء المسارات
 const productRoutes = require('./routes/productRoutes'); 
 const authRoutes = require('./routes/auth'); 

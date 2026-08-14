@@ -1,21 +1,22 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import logo from '../assets/logo.jpg';
-
-import API from '../api/config';
-
-useEffect(() => {
-  const fetchProducts = async () => {
-    try {
-      const response = await API.get('/products');
-      setProducts(response.data);
-    } catch (error) {
-      console.error('خطأ في جلب المنتجات:', error);
-    }
-  };
-  fetchProducts();
-}, []);
+import API from '../api/axios';
 
 export default function Home({ setCurrentTab }) {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const response = await API.get('/products');
+        setProducts(response.data);
+      } catch (error) {
+        console.error('خطأ في جلب المنتجات:', error);
+      }
+    };
+    fetchProducts();
+  }, []);
+
   return (
     <div className="home-page">
       {/* 1. قسم البانر العلوي (Hero) */}
@@ -44,9 +45,7 @@ export default function Home({ setCurrentTab }) {
         </div>
       </section>
 
-
-
-      {/* 3. قسم بانر العروض (مع خلفية محسّنة جديدة) */}
+      {/* 2. قسم بانر العروض */}
       <section className="promo-banner new-promo-bg">
         <div className="promo-content">
           <h2 className="promo-title">
@@ -62,7 +61,7 @@ export default function Home({ setCurrentTab }) {
         </div>
       </section>
       
-      {/* 2. قسم أزرار التنقل السريعة (مرتبة رأسياً وتحت بعضها) */}
+      {/* 3. قسم أزرار التنقل السريعة */}
       <section className="navigation-actions-section">
         <h2 className="section-title">وجهتك السريعة داخل المتجر</h2>
         <div className="action-buttons-vertical">
@@ -75,7 +74,6 @@ export default function Home({ setCurrentTab }) {
         </div>
       </section>
 
-
       {/* 4. قسم "من نحن" مصغر */}
       <section className="home-about-mini">
         <div className="about-mini-card">
@@ -86,34 +84,32 @@ export default function Home({ setCurrentTab }) {
         </div>
       </section>
 
-      
-        {/* 3. شريط المزايا السريعة */}
-        <section className="quick-bar">
-          <div className="quick-item">
-            <div className="quick-icon">🚀</div>
-            <div>
-              <h4>توصيل سريع</h4>
-              <p>شحن مباشر لجميع المناطق</p>
-            </div>
+      {/* 5. شريط المزايا السريعة */}
+      <section className="quick-bar">
+        <div className="quick-item">
+          <div className="quick-icon">🚀</div>
+          <div>
+            <h4>توصيل سريع</h4>
+            <p>شحن مباشر لجميع المناطق</p>
           </div>
-          <div className="quick-divider"></div>
-          <div className="quick-item">
-            <div className="quick-icon">🛡️</div>
-            <div>
-              <h4>جودة مضمونة</h4>
-              <p>منتجات موثوقة 100%</p>
-            </div>
+        </div>
+        <div className="quick-divider"></div>
+        <div className="quick-item">
+          <div className="quick-icon">🛡️</div>
+          <div>
+            <h4>جودة مضمونة</h4>
+            <p>منتجات موثوقة 100%</p>
           </div>
-          <div className="quick-divider"></div>
-          <div className="quick-item">
-            <div className="quick-icon">💬</div>
-            <div>
-              <h4>دعم متواصل</h4>
-              <p>خدمة زبائن على مدار الساعة</p>
-            </div>
+        </div>
+        <div className="quick-divider"></div>
+        <div className="quick-item">
+          <div className="quick-icon">💬</div>
+          <div>
+            <h4>دعم متواصل</h4>
+            <p>خدمة زبائن على مدار الساعة</p>
           </div>
-        </section>
-
+        </div>
+      </section>
     </div>
   );
 }

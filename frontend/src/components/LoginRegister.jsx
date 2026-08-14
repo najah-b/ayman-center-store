@@ -1,7 +1,7 @@
 import React from 'react';
 import { User, LogIn, UserPlus } from 'lucide-react';
 
-import API from '../api/config';
+import API from '../api/axios';
 
 // عند الضغط على زر الدخول:
 const handleLogin = async (credentials) => {

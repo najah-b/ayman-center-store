@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import API from '../api/axios'; // 1. استدعاء ملف axios المعدل
 
-import API from '../api/config';
+import API from '../api/axios';
 
 const handleAddProduct = async (formData) => {
   try {

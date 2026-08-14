@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 
-import API from '../api/config';
-
+import API from "../api/axios";
 // عند الضغط على زر الدخول:
 const handleLogin = async (credentials) => {
   try {
