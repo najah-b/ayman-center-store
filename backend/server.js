@@ -16,9 +16,13 @@ connectDB();
 
 const app = express();
 
-// 3. إعداد CORS بشكل صحيح
+// 3. إعداد CORS بالسماح فقط لموقعك على Netlify والبيئة المحلية
 app.use(cors({
-    origin: '*', // يمكن استبدالها برابط الفرونت إند في الإنتاج
+    origin: [
+        'https://ayman-center-store.netlify.app',
+        'http://localhost:5173',
+        'http://localhost:3000'
+    ],
     credentials: true
 }));
 
