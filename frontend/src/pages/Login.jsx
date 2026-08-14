@@ -1,6 +1,19 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
+
+import API from '../api/config';
+
+// عند الضغط على زر الدخول:
+const handleLogin = async (credentials) => {
+  try {
+    const response = await API.post('/auth/login', credentials);
+    localStorage.setItem('token', response.data.token);
+  } catch (error) {
+    console.error('خطأ في تسجيل الدخول:', error);
+  }
+};
+
 const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');

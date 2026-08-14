@@ -1,6 +1,20 @@
 import React from 'react';
 import logo from '../assets/logo.jpg';
 
+import API from '../api/config';
+
+useEffect(() => {
+  const fetchProducts = async () => {
+    try {
+      const response = await API.get('/products');
+      setProducts(response.data);
+    } catch (error) {
+      console.error('خطأ في جلب المنتجات:', error);
+    }
+  };
+  fetchProducts();
+}, []);
+
 export default function Home({ setCurrentTab }) {
   return (
     <div className="home-page">

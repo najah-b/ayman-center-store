@@ -1,6 +1,18 @@
 import React from 'react';
 import { User, LogIn, UserPlus } from 'lucide-react';
 
+import API from '../api/config';
+
+// عند الضغط على زر الدخول:
+const handleLogin = async (credentials) => {
+  try {
+    const response = await API.post('/auth/login', credentials);
+    localStorage.setItem('token', response.data.token);
+  } catch (error) {
+    console.error('خطأ في تسجيل الدخول:', error);
+  }
+};
+
 export default function LoginRegister({ 
   isRegistering, setIsRegistering, handleLogin, handleRegister,
   loginEmail, setLoginEmail, loginPassword, setLoginPassword,

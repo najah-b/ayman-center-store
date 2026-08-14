@@ -1,6 +1,19 @@
 import React, { useState } from 'react';
 import API from '../api/axios'; // 1. استدعاء ملف axios المعدل
 
+import API from '../api/config';
+
+const handleAddProduct = async (formData) => {
+  try {
+    await API.post('/products', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    });
+    alert('تمت إضافة المنتج بنجاح');
+  } catch (error) {
+    console.error('خطأ في رفع المنتج:', error);
+  }
+};
+
 const AddProduct = () => {
     const [name, setName] = useState('');
     const [category, setCategory] = useState('غذائية');

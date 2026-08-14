@@ -1,2 +1,4 @@
 node_modules/
 .envcd ..
+backend/uploads/*
+!backend/uploads/.gitkeep
