@@ -1,10 +1,12 @@
 const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
+const path = require('path'); // <--- إضافية لتحديد المسارات
 const connectDB = require('./config/db');
 
-// استدعاء مسارات المنتجات الجديدة
+// استدعاء المسارات
 const productRoutes = require('./routes/productRoutes'); 
+const authRoutes = require('./routes/auth'); 
 
 dotenv.config();
 connectDB();
@@ -14,8 +16,12 @@ const app = express();
 app.use(cors());
 app.use(express.json()); 
 
-// تفعيل مسارات المنتجات في السيرفر
+// إتاحة الوصول للصور المرفوعة في مجلد uploads كملفات عامة
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// تفعيل المسارات في السيرفر
 app.use('/api/products', productRoutes); 
+app.use('/api/auth', authRoutes); 
 
 app.get('/', (req, res) => {
     res.send('Server is running successfully!');

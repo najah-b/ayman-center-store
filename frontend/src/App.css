@@ -801,3 +801,681 @@ code {
 
 /* إزاحة العنوان قليلاً للأسفل كما طلبت */
 .cart-title { margin-top: 20px; margin-bottom: 30px; }
+
+.whatsapp-btn { 
+  background-color: var(--primary-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ========================================================= */
+/* --- تنسيقات الهواتف المحمولة والشاشات الصغيرة --- */
+/* ========================================================= */
+
+@media (max-width: 768px) {
+  /* --- شريط التنقل (Navbar) --- */
+  .navbar {
+    flex-direction: column; /* ترتيب الشعار والروابط فوق بعضها */
+    gap: 15px;
+    padding: 15px;
+  }
+  
+  .nav-links {
+    flex-wrap: wrap; /* السماح للروابط بالنزول لسطر جديد إذا لم تكفِ المساحة */
+    justify-content: center;
+    gap: 15px;
+  }
+  
+  .nav-actions {
+    margin-top: 10px;
+  }
+
+  /* --- القسم الرئيسي (Hero Section) --- */
+  .hero-section {
+    flex-direction: column-reverse; /* وضع الصورة فوق النص أو العكس حسب تفضيلك، هنا عكسنا الترتيب */
+    text-align: center;
+    padding: 30px 20px !important;
+  }
+  
+  .hero-main-title {
+    font-size: 32px !important; /* تصغير حجم الخط الرئيسي ليتناسب مع الشاشة */
+    line-height: 1.4 !important;
+  }
+  
+  .hero-subtitle {
+    font-size: 16px;
+  }
+  
+  /* إصلاح مشكلة إزاحة الصورة التي كانت تسبب خلل في العرض */
+  .hero-image-wrapper {
+    padding-left: 0; 
+    margin-right: 0;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .hero-custom-image {
+    width: 80%; /* جعل الصورة تأخذ 80% من مساحة الشاشة كحد أقصى */
+    max-width: 250px;
+  }
+
+  /* --- قسم الميزات (Features) --- */
+  .features-container {
+    grid-template-columns: 1fr; /* عرض كل ميزة في سطر منفصل */
+    padding: 20px;
+    gap: 15px;
+  }
+
+  /* --- قسم تواصل معنا --- */
+  .contact-banner {
+    width: 90%;
+    margin: 30px auto;
+    padding: 20px;
+  }
+}
+
+/* تعديل إضافي للهواتف الصغيرة جداً */
+@media (max-width: 480px) {
+  .hero-main-title {
+    font-size: 26px !important;
+  }
+  
+  .logo-text {
+    font-size: 18px;
+  }
+}
+
+
+/* إلغاء العرض الثابت المسبب للفراغ الأبيض */
+#root {
+  width: 100%;             /* بدلاً من width: 1126px */
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border-inline: none;     /* إلغاء الحدود التي تقيد العرض */
+}
+
+/* جعل الحاوية الرئيسية تمتد بمرونة مع الشاشات */
+.app-container {
+  width: 100%;
+  max-width: 100%;         /* بدلاً من 1200px لتملأ الشاشة في الموبايل */
+  margin: 0 auto;
+  background: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden; /* منع التمرير الأفقي الهامشي */
+  margin: 0;
+  padding: 0;
+}
+
+/* ضبط المسافات الداخلية للصفحات على الشاشات الصغيرة */
+@media (max-width: 768px) {
+  .page-content, .store-page, .page-wrapper {
+    padding: 15px 10px !important;
+  }
+}
+
+
+/* شريط المزايا السريعة فوق الميزات */
+.quick-bar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  padding: 18px 25px;
+  margin: 15px auto 30px;
+  max-width: 90%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.quick-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quick-icon {
+  font-size: 1.6rem;
+  background-color: #fff0f1;
+  padding: 10px;
+  border-radius: 50%;
+}
+
+.quick-item h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #2b2b2b;
+}
+
+.quick-item p {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: #777;
+}
+
+.quick-divider {
+  width: 1px;
+  height: 35px;
+  background-color: #eee;
+}
+
+/* بانر العروض السفلي */
+.promo-banner {
+  background: linear-gradient(135deg, #f3a5b2 0%, #faf4f4 100%);
+  border-radius: 16px;
+  padding: 35px 25px;
+  margin: 30px 20px;
+  color: #ffffff;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(217, 4, 41, 0.2);
+}
+
+.promo-tag {
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.promo-content h2 {
+  font-size: 1.6rem;
+  margin: 12px 0 8px;
+}
+
+.promo-content p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+.promo-btn {
+  background-color:#dc2626;
+  color: #ffffff;
+  
+  border: none;
+  padding: 10px 28px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.promo-btn:hover {
+  transform: translateY(-2px);
+  background-color: #f8f9fa;
+}
+
+/* التجاوب مع أجهزة الموبايل */
+@media (max-width: 768px) {
+  .quick-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .quick-divider {
+    display: none;
+  }
+}
+
+
+.main-footer {
+  background: #fff;
+  border-top: 1px solid #eee;
+  padding: 15px 20px 30px; /* تقليل البادينغ العلوي من 30px إلى 15px */
+  margin-top: -10px;        /* سحب الفوتر بأكمله للأعلى قليلاً */
+  text-align: center;
+}
+
+.about-image-wrapper {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.about-image {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.contact-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-link:hover {
+  text-decoration: underline;
+  color: #dc2626;
+}
+
+
+/* ========================================================= */
+/* --- التنسيقات الجديدة والاحترافية لصفحة "من نحن" --- */
+/* ========================================================= */
+
+/* حاوية قسم الصورة والوصف لضمان التوسيط */
+.about-main-content-layout {
+  text-align: center;
+  max-width: 800px; /* تحديد عرض المحتوى لتركيزه في الوسط */
+  margin: 0 auto; /* توسيط الحاوية بالكامل */
+  padding: 20px;
+}
+
+/* إطار الصورة: يمنحها التوسيط والهوامش المناسبة */
+.about-image-frame {
+  text-align: center;
+  margin-bottom: 30px; /* مسافة بين الصورة والوصف */
+}
+
+/* تنسيقات الصورة المميزة: تصغير وحواف دائرية وظل خفيف */
+.about-featured-image {
+  width: 100%;
+  max-width: 600px; /* تحديد الحد الأقصى لعرض الصورة لتظهر صغيرة ومتناسقة */
+  height: auto; /* الحفاظ على نسبة العرض إلى الارتفاع */
+  border-radius: 12px; /* الحواف الدائرية مثل باقي التصميم */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1); /* ظل خفيف لمنحها لمسة احترافية وعمق */
+  border: 1px solid #eee; /* حدود بسيطة جداً لإبرازها */
+  object-fit: cover; /* لضمان ظهور الصورة بشكل جيد حتى مع الحواف الدائرية */
+}
+
+/* تنسيقات الوصف: جعل النص أكثر قراءة */
+.about-description {
+  max-width: 650px; /* جعل النص يمتد لعرض مريح للعين */
+  margin: 0 auto;
+  color: #4b5563;
+  line-height: 1.8;
+  font-size: 1.1rem; /* زيادة بسيطة لحجم الخط للقراءة */
+}
+
+/* تعديلات للتجاوب مع الهواتف المحمولة */
+@media (max-width: 768px) {
+  .about-featured-image {
+    max-width: 90%; /* الصورة تأخذ مساحة أكبر على الشاشات الصغيرة */
+  }
+  .about-description {
+    font-size: 1rem; /* تصغير الخط قليلاً على الموبايل */
+  }
+}
+
+
+.contact-banner{
+
+   background: linear-gradient(135deg, #f3a5b2 0%, #bdb8b8 100%);
+  border-radius: 16px;
+  padding: 35px 35px;
+  margin: 30px 20px;
+  color: #676262;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(182, 146, 152, 0.2);
+  text-align: center;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08); /* ظل رمادي ناعم بدلاً من الأحمر */
+  border: 1px solid #d1d5db; /* إطار خفيف اختياري لإبراز المربع */
+}
+
+
+/* --- أزرار التنقل مصغرة وباللون الأحمر الموحد --- */
+.navigation-actions-section {
+  text-align: center;
+  padding: 30px 20px;
+  background-color: var(--bg-light);
+}
+
+.action-buttons-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px; /* مسافة أصغر بين الزرين */
+  max-width: 260px; /* تصغير عرض الحاوية للأزرار */
+  margin: 0 auto;
+}
+
+.action-buttons-vertical .nav-action-btn {
+  width: 100%;
+  padding: 8px 18px; /* تصغير الحشوة الداخلية لتنقيص الحجم */
+  border-radius: var(--border-radius);
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px; /* تصغير حجم الخط */
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+/* توحيد الستايل الأحمر لجميع أزرار التنقل */
+.nav-action-btn.primary {
+  background-color: var(--primary-color);
+  color: white;
+  box-shadow: 0 3px 8px rgba(220, 38, 38, 0.2);
+}
+
+.nav-action-btn.primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* --- إزالة خلفية بانر العروض --- */
+.promo-banner.new-promo-bg {
+  background: transparent !important; /* خلفية شفافة */
+  color: var(--text-dark); /* نص دافئ يتناسب مع الخلفية العامة */
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 0;
+  text-align: center;
+  max-width: 1000px;
+  box-shadow: none !important; /* إزالة الظل */
+  border: none;
+}
+
+.promo-title .text-highlight {
+  color: var(--primary-color); /* إبراز الكلمات باللون الأحمر */
+}
+
+/* تنسيق الحاوية الرئيسية للقسم */
+.home-about-mini {
+  width: 100%;
+  padding: 40px 20px;
+  background-color: #f9f9f9; /* خلفية خفيفة لتمييز القسم */
+  text-align: center;
+  margin: 30px 0;
+}
+
+/* تنسيق كارت المحتوى */
+.about-mini-card {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* تنسيق العنوان الرئيسي */
+.about-mini-card h3 {
+  font-size: 24px; /* تكبير خط العنوان */
+  font-weight: bold;
+  color: #222222; /* لون داكن وواضح */
+  margin-bottom: 15px;
+}
+
+/* تنسيق النص والفقرة */
+.about-mini-card p {
+  font-size: 16px; /* تكبير خط الفقرة */
+  color: #444444; /* لون رمادي داكن مريح للعين */
+  line-height: 1.8; /* مسافة مناسبة بين الأسطر */
+}
+
+/* إزالة الإطار الأحمر والخلفية المحددة للعبارة */
+.promo-banner,
+.promo-banner.new-promo-bg {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.action-buttons-vertical {
+  max-width: 180px; /* تصغير عرض الحاوية */
+  gap: 8px;
+}
+
+.action-buttons-vertical .nav-action-btn {
+  padding: 6px 12px !important; /* تقليل الحشوة الداخلية */
+  font-size: 12px !important;    /* تصغير حجم الخط */
+  border-radius: 20px !important;  /* حواف منحنية ومتناسقة */
+}
+
+/* ========================================================= */
+/* --- تنسيقات صفحة من نحن (About Us Modern Styling) --- */
+/* ========================================================= */
+
+.about-page-wrapper {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 20px 60px;
+  box-sizing: border-box;
+}
+
+/* ─── البانر الرئيسي ─── */
+.about-hero {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.05) 0%, #ffffff 100%);
+  border-radius: 20px;
+  margin-bottom: 40px;
+  border: 1px solid rgba(220, 38, 38, 0.1);
+}
+
+.about-badge {
+  display: inline-block;
+  background-color: rgba(220, 38, 38, 0.1);
+  color: var(--primary-color);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.about-hero-title {
+  font-size: 38px !important;
+  color: var(--text-dark);
+  margin-bottom: 15px !important;
+  font-weight: 700;
+}
+
+.about-hero-title span {
+  color: var(--primary-color);
+}
+
+.about-hero-subtitle {
+  font-size: 17px;
+  color: var(--text-muted);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* ─── شريط الإحصائيات ─── */
+.about-stats-section {
+  margin-bottom: 50px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  text-align: center;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  padding: 25px 15px;
+  border-radius: var(--border-radius);
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ─── بطاقات الرؤية والرسالة ─── */
+.about-grid-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 60px;
+}
+
+.info-card {
+  background: #ffffff;
+  padding: 35px 25px;
+  border-radius: var(--border-radius);
+  border: 1px solid #eee;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  text-align: right;
+  position: relative;
+  overflow: hidden;
+}
+
+.highlight-card {
+  border-top: 4px solid var(--primary-color);
+}
+
+.card-icon {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.info-card h3 {
+  font-size: 22px;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.info-card p {
+  color: var(--text-muted);
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* ─── قسم قيمنا ─── */
+.about-values-section {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title {
+  font-size: 28px !important;
+  color: var(--text-dark);
+  margin-bottom: 35px !important;
+}
+
+.section-title span {
+  color: var(--primary-color);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.value-item {
+  background: var(--bg-light);
+  padding: 30px 20px;
+  border-radius: var(--border-radius);
+  text-align: center;
+  transition: background 0.3s ease;
+}
+
+.value-item:hover {
+  background: #f3f4f6;
+}
+
+.value-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.value-item h4 {
+  font-size: 18px;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.value-item p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ─── قسم بطاقة التواصل ─── */
+.about-contact-card {
+  background: linear-gradient(135deg, #9ca3af 0%, #949faf 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 45px 25px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.contact-card-content h2 {
+  color: #ffffff !important;
+  font-size: 26px !important;
+  margin-bottom: 12px !important;
+}
+
+.contact-card-content p {
+  color: #d1d5db;
+  font-size: 15px;
+  max-width: 550px;
+  margin: 0 auto 25px;
+  line-height: 1.7;
+}
+
+.contact-hours-tag {
+  margin-top: 20px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* ─── تجاوب مع الشاشات الصغيرة (Mobile) ─── */
+@media (max-width: 768px) {
+  .about-hero-title {
+    font-size: 28px !important;
+  }
+
+  .about-grid-section {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page-wrapper {
+    padding: 10px 15px 40px;
+  }
+
+  .about-hero {
+    padding: 35px 15px;
+  }
+}
+
+.about-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-color) !important; /* 🔴 يضمن أخذ اللون الأحمر #dc2626 */
+  color: #ffffff;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 16px;
+  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
