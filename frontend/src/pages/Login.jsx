@@ -1,17 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-
-
-import API from "../api/axios";
-// عند الضغط على زر الدخول:
-const handleLogin = async (credentials) => {
-  try {
-    const response = await API.post('/auth/login', credentials);
-    localStorage.setItem('token', response.data.token);
-  } catch (error) {
-    console.error('خطأ في تسجيل الدخول:', error);
-  }
-};
+import API from '../api/axios'; // استخدام إعداد Axios الموحد
 
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -24,31 +13,21 @@ const Login = () => {
         setError('');
         
         try {
-            const response = await fetch('http://localhost:5000/api/auth/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password })
-            });
-            
-            const data = await response.json();
-            
-            if (!response.ok) {
-                throw new Error(data.message || 'فشل تسجيل الدخول');
-            }
+            // استخدام API بدلاً من fetch للحفاظ على الرابط الديناميكي
+            const response = await API.post('/auth/login', { email, password });
+            const data = response.data;
             
             // 1. حفظ التوكن
             localStorage.setItem('token', data.token);
             
-            // 2. حفظ بيانات المستخدم ودوره ككائن (Object) ليتوافق مع ProtectedRoute
+            // 2. حفظ بيانات المستخدم ودوره
             const userRole = data.role || 'user';
             localStorage.setItem('user', JSON.stringify({ 
                 username: data.username, 
                 role: userRole 
             }));
 
-            alert('تم تسجيل الدخول بنجاح!');
-            
-            // 3. التوجيه الذكي: إذا كان أدمن يذهب للوحة التحكم، وإلا يذهب للرئيسية
+            // 3. التوجيه بناءً على الدور
             if (userRole === 'admin') {
                 navigate('/admin');
             } else {
@@ -56,7 +35,8 @@ const Login = () => {
             }
             
         } catch (err) {
-            setError(err.message);
+            const message = err.response?.data?.message || 'فشل تسجيل الدخول، يرجى التأكد من البيانات';
+            setError(message);
         }
     };
 
