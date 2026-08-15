@@ -20,12 +20,12 @@ const app = express();
 app.use(cors({
     origin: [
         'https://ayman-center-store.netlify.app',
+        'https://6a806f8309294f3e922c8fc5--ayman-center-store.netlify.app',
         'http://localhost:5173',
         'http://localhost:3000'
     ],
     credentials: true
 }));
-
 app.use(express.json()); 
 
 // إتاحة الوصول للصور المرفوعة
