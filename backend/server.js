@@ -18,12 +18,17 @@ const app = express();
 
 // 3. إعداد CORS بالسماح فقط لموقعك على Netlify والبيئة المحلية
 app.use(cors({
-    origin: [
-        'https://ayman-center-store.netlify.app',
-        'https://6a806f8309294f3e922c8fc5--ayman-center-store.netlify.app',
-        'http://localhost:5173',
-        'http://localhost:3000'
-    ],
+    origin: (origin, callback) => {
+        // السماح بالطلبات التي بدون origin (مثل تطبيقات الموبايل أو Postman)
+        if (!origin) return callback(null, true);
+        
+        // السماح بأي رابط ينتهي بـ netlify.app أو localhost
+        if (origin.endsWith('.netlify.app') || origin.includes('localhost')) {
+            return callback(null, true);
+        }
+        
+        callback(new Error('Not allowed by CORS'));
+    },
     credentials: true
 }));
 app.use(express.json()); 
