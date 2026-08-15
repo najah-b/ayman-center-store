@@ -3,7 +3,6 @@ import { User, LogIn, UserPlus } from 'lucide-react';
 
 import API from '../api/axios';
 
-// عند الضغط على زر الدخول:
 const handleLogin = async (credentials) => {
   try {
     const response = await API.post('/auth/login', credentials);
