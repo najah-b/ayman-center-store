@@ -16,14 +16,18 @@ connectDB();
 
 const app = express();
 
-// 3. إعداد CORS بالسماح فقط لموقعك على Netlify والبيئة المحلية
+// 3. إعداد CORS بالسماح لـ Netlify و Render والبيئة المحلية
 app.use(cors({
     origin: (origin, callback) => {
         // السماح بالطلبات التي بدون origin (مثل تطبيقات الموبايل أو Postman)
         if (!origin) return callback(null, true);
         
-        // السماح بأي رابط ينتهي بـ netlify.app أو localhost
-        if (origin.endsWith('.netlify.app') || origin.includes('localhost')) {
+        // السماح بالطلبات القادمة من netlify أو onrender أو localhost
+        if (
+            origin.endsWith('.netlify.app') || 
+            origin.endsWith('.onrender.com') || 
+            origin.includes('localhost')
+        ) {
             return callback(null, true);
         }
         
@@ -31,6 +35,7 @@ app.use(cors({
     },
     credentials: true
 }));
+
 app.use(express.json()); 
 
 // إتاحة الوصول للصور المرفوعة
