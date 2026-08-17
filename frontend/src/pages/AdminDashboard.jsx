@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import API from '../api/axios'; // استيراد مثيل Axios الموحد
 
 const AdminDashboard = () => {
   const [products, setProducts] = useState([]);
@@ -11,15 +12,10 @@ const AdminDashboard = () => {
   const [imageFile, setImageFile] = useState(null);
   const [imageUrl, setImageUrl] = useState('');
 
-  const token = localStorage.getItem('token');
-
   const fetchProducts = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/products');
-      if (response.ok) {
-        const data = await response.json();
-        setProducts(data);
-      }
+      const response = await API.get('/products');
+      setProducts(response.data);
     } catch (err) {
       console.error('خطأ في جلب المنتجات:', err);
     }
@@ -54,30 +50,19 @@ const AdminDashboard = () => {
       formData.append('imageUrl', imageUrl);
     }
 
-    const url = editingId
-      ? `http://localhost:5000/api/products/${editingId}`
-      : 'http://localhost:5000/api/products';
-
-    const method = editingId ? 'PUT' : 'POST';
-
     try {
-      const response = await fetch(url, {
-        method: method,
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        body: formData,
-      });
-
-      if (response.ok) {
-        alert(editingId ? 'تم تعديل المنتج بنجاح!' : 'تم إضافة المنتج بنجاح!');
-        resetForm();
-        fetchProducts();
+      if (editingId) {
+        await API.put(`/products/${editingId}`, formData);
       } else {
-        alert('حدث خطأ، تأكد من تسجيل الدخول بصلاحية مسؤول.');
+        await API.post('/products', formData);
       }
+
+      alert(editingId ? 'تم تعديل المنتج بنجاح!' : 'تم إضافة المنتج بنجاح!');
+      resetForm();
+      fetchProducts();
     } catch (err) {
       console.error('خطأ في الاتصال بالسيرفر:', err);
+      alert('حدث خطأ، تأكد من تسجيل الدخول بصلاحية مسؤول.');
     }
   };
 
@@ -94,23 +79,15 @@ const AdminDashboard = () => {
     if (!window.confirm('هل أنت تأكد من رغبتك في حذف هذا المنتج؟')) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/api/products/${id}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-
-      if (response.ok) {
-        alert('تم حذف المنتج بنجاح.');
-        fetchProducts();
-      } else {
-        alert('فشل عملية الحذف.');
-      }
+      await API.delete(`/products/${id}`);
+      alert('تم حذف المنتج بنجاح.');
+      fetchProducts();
     } catch (err) {
       console.error('خطأ أثناء الحذف:', err);
+      alert('فشل عملية الحذف.');
     }
   };
 
-  // الأنماط الثابتة المضمنة
   const inputStyle = {
     width: '100%',
     padding: '10px 14px',
@@ -215,7 +192,7 @@ const AdminDashboard = () => {
             </div>
 
             <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textWidth: 'right', fontSize: '14px' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'right', fontSize: '14px' }}>
                 <thead>
                   <tr style={{ backgroundColor: '#F9FAFB', color: '#6B7280', borderBottom: '1px solid #E5E7EB' }}>
                     <th style={{ padding: '12px 16px', textAlign: 'right' }}>الصورة</th>
@@ -230,7 +207,7 @@ const AdminDashboard = () => {
                     <tr key={prod._id} style={{ borderBottom: '1px solid #F3F4F6' }}>
                       <td style={{ padding: '12px 16px' }}>
                         <img
-                          src={prod.imageUrl || `http://localhost:5000${prod.image}`}
+                          src={prod.imageUrl || prod.image}
                           alt={prod.name}
                           style={{ width: '44px', height: '44px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #E5E7EB' }}
                         />

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { CheckCircle, ShoppingCart } from 'lucide-react';
+import API from '../api/axios'; // استيراد مثيل Axios الموحد
 
 export default function Store({ onAddToCart }) {
   const [products, setProducts] = useState([]);
@@ -7,14 +8,10 @@ export default function Store({ onAddToCart }) {
   const [notification, setNotification] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // جلب المنتجات من الباك إند مباشرة
   const fetchProducts = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/products');
-      if (response.ok) {
-        const data = await response.json();
-        setProducts(data);
-      }
+      const response = await API.get('/products');
+      setProducts(response.data);
     } catch (err) {
       console.error('خطأ في جلب المنتجات:', err);
     } finally {
@@ -73,7 +70,7 @@ export default function Store({ onAddToCart }) {
             <div key={product._id || product.id} className="custom-product-card">
               <div className="product-img-box">
                 <img 
-                  src={product.imageUrl || product.image || `http://localhost:5000${product.image}`} 
+                  src={product.imageUrl || product.image} 
                   alt={product.name} 
                 />
               </div>

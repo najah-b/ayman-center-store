@@ -1,21 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import API from '../api/axios'; // استيراد مثيل Axios الموحد
 
 const CategoryPage = () => {
-    const { categoryName } = useParams(); // التقاط اسم القسم تلقائياً من الرابط
+    const { categoryName } = useParams();
     const [products, setProducts] = useState([]);
     const [cart, setCart] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        // طلب منتجات هذا القسم المحدد فقط من الباك آند
-        fetch(`http://localhost:5000/api/products/category/${categoryName}`)
-            .then(res => res.json())
-            .then(data => {
-                setProducts(data);
+        API.get(`/products/category/${categoryName}`)
+            .then(res => {
+                setProducts(res.data);
                 setLoading(false);
             })
-            .catch(err => console.error(err));
+            .catch(err => {
+                console.error(err);
+                setLoading(false);
+            });
     }, [categoryName]);
 
     const addToCart = (product) => {
@@ -59,7 +61,7 @@ const CategoryPage = () => {
                 {products.length === 0 ? <p>لا توجد منتجات متوفرة في هذا القسم حالياً.</p> : (
                     products.map(product => (
                         <div key={product._id} style={{ width: '23%', padding: '15px', border: '1px solid #ddd', borderRadius: '6px', textAlign: 'center', boxSizing: 'border-box' }}>
-                            <div style={{ fontSize: '40px' }}>{product.image || '📦'}</div>
+                            <div style={{ fontSize: '40px' }}>{product.imageUrl || product.image || '📦'}</div>
                             <h4>{product.name}</h4>
                             <p>{product.description}</p>
                             <p style={{ fontWeight: 'bold', color: '#2c5282' }}>{product.price} ل.س</p>
