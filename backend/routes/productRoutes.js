@@ -17,7 +17,6 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
-
 // 1. جلب كافة المنتجات (متاح للجميع)
 router.get('/', async (req, res) => {
     try {
@@ -39,15 +38,14 @@ router.get('/category/:categoryName', async (req, res) => {
     }
 });
 
-// 3. إضافة منتج جديد (محمي - يتطلب توكن رفع الملفات/البيانات)
+// 3. إضافة منتج جديد (محمي)
 router.post('/', verifyToken, upload.single('image'), async (req, res) => {
     const { name, category, price, description, imageUrl } = req.body;
 
     try {
-        // تحديد الصورة: إذا تم رفع ملف نأخذ مساره، وإلا نستخدم رابط الصورة الخارجي
         let finalImage = imageUrl || '📦';
         if (req.file) {
-            finalImage = `http://localhost:5000/uploads/${req.file.filename}`;
+            finalImage = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`;
         }
 
         const newProduct = new Product({
@@ -79,7 +77,7 @@ router.put('/:id', verifyToken, upload.single('image'), async (req, res) => {
         };
 
         if (req.file) {
-            updateData.image = `http://localhost:5000/uploads/${req.file.filename}`;
+            updateData.image = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`;
             updateData.imageUrl = updateData.image;
         } else if (imageUrl) {
             updateData.image = imageUrl;
