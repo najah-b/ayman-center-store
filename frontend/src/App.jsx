@@ -17,13 +17,15 @@ export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // دالة جلب المنتجات من السيرفر
-  const fetchProducts = () => {
-    fetch('http://localhost:5000/api/products')
-      .then((res) => res.json())
-      .then((data) => setProducts(data))
-      .catch((err) => console.error('خطأ في جلب المنتجات:', err));
-  };
+// تعريف رابط الأساس مع خيار احتياطي لرابط Render المرفوع
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://ayman-center-store-1.onrender.com/api';
+
+const fetchProducts = () => {
+  fetch(`${API_BASE_URL}/products`)
+    .then((res) => res.json())
+    .then((data) => setProducts(data))
+    .catch((err) => console.error('خطأ في جلب المنتجات:', err));
+};
 
   // جلب المنتجات فور فتح التطبيق
   useEffect(() => {
@@ -151,7 +153,6 @@ export default function App() {
         </Routes>
       </main>
 
-     
       {/* ─── التذييل (Footer) ─── */}
       <footer className="main-footer" style={{ paddingBottom: '30px', transform: 'translateY(-15px)' }}>
         <div style={{ fontWeight: 'bold', color: '#1f2937' }}>مركز أيمن</div>
